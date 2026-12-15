@@ -1,0 +1,34 @@
+PROMPT PEMBUATAN APK — LAPORAN ANYAMAN
+
+Buat dan kembangkan aplikasi Android bernama “Laporan Anyaman” untuk membantu usaha pengrajin anyaman rotan/bambu. Aplikasi harus nyaman digunakan melalui HP Android, berbahasa Indonesia, tampil profesional, sederhana, dan bisa digunakan OFFLINE tanpa koneksi internet.
+
+IDENTITAS VISUAL
+- Tema kerajinan anyaman tradisional yang modern.
+- Warna utama cokelat rotan, krem, hijau daun, dan putih.
+- Gunakan tekstur/pola anyaman secara halus, ikon keranjang rotan dan lembar laporan.
+- Buat ikon aplikasi, splash screen, header, dan profil aplikasi yang konsisten.
+- Tata letak rapi, tombol besar, tulisan mudah dibaca, cocok untuk pengguna awam.
+
+FITUR WAJIB
+1. Dashboard: ringkasan produksi hari ini, total stok produk, pemasukan, jumlah transaksi, dan aktivitas terbaru.
+2. Pencatatan barang/produk diterima: tanggal, nama produk, jumlah, kondisi, asal/pengrajin, dan catatan.
+3. Pencatatan produksi: tanggal, nama pengrajin, jenis produk, jumlah, upah per unit, dan catatan.
+4. Manajemen stok: stok bahan baku (rotan/bambu/bahan pendukung) dan stok barang jadi; barang masuk dan keluar; validasi agar stok tidak minus.
+5. Penjualan/pengiriman: tanggal, pelanggan, produk, jumlah, harga satuan, total otomatis, status pembayaran, dan catatan.
+6. Laporan: filter tanggal/bulan, rekap barang masuk, produksi, stok, penjualan, pemasukan, dan biaya/upah.
+7. Riwayat transaksi yang dapat dicari dan diperiksa kembali.
+8. Cetak laporan melalui fitur print Android atau simpan sebagai PDF; ekspor CSV dan backup/pemulihan JSON.
+9. Semua data tersimpan lokal di HP. Jelaskan bahwa data perlu di-backup sebelum aplikasi dihapus atau pindah perangkat.
+
+KETENTUAN TEKNIS
+- Target Android, aplikasi offline-first.
+- Gunakan penyimpanan lokal yang andal; jangan mewajibkan login atau server.
+- Validasi input angka, tanggal, dan stok.
+- Tanggal dan waktu transaksi mengikuti waktu perangkat.
+- Jangan tampilkan data contoh seolah-olah data sungguhan.
+- Sertakan source code lengkap, README berbahasa Indonesia, konfigurasi build APK melalui GitHub Actions, dan petunjuk instalasi.
+- Pastikan aplikasi bisa dibangun menjadi APK debug yang dapat diuji pada Android.
+- Jangan menyatakan APK sudah jadi sebelum proses build berhasil dan file APK tersedia.
+
+HASIL YANG DIMINTA
+Berikan seluruh file proyek yang diperlukan, struktur folder GitHub, cara mengunggah file ke repository, cara menjalankan GitHub Actions, lokasi mengunduh APK dari Artifacts, serta cara memasang APK di HP Android.
