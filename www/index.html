@@ -6,12 +6,19 @@
   <meta name="theme-color" content="#254b37">
   <meta name="description" content="Aplikasi pencatatan produksi anyaman rotan.">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .brandmark { width:68px; height:68px; flex:0 0 68px; overflow:hidden; border-radius:18px; background:#f6ead5; box-shadow:0 5px 16px #0002; }
+    .brand-logo { display:block; width:100%; height:100%; object-fit:cover; }
+    .app-footer-logo { width:30px; height:30px; object-fit:cover; vertical-align:middle; border-radius:8px; }
+  </style>
   <title>Laporan Anyaman</title>
 </head>
 <body>
   <header class="topbar">
-    <div class="brandmark">🧺</div>
+    <div class="brandmark"><img class="brand-logo" src="logo-anyaman.png" alt="Logo Laporan Anyaman"></div>
     <div><div class="eyebrow">MANAJEMEN PRODUKSI</div><h1>Laporan Anyaman</h1><p>Catat rapi, produksi terkendali.</p></div>
   </header>
   <main class="container">
@@ -49,7 +56,7 @@
       <h3>Bagikan rekap</h3><p>Kirim ringkasan produksi kepada pemilik atau pelanggan.</p>
       <div class="action-row"><button id="shareBtn" class="btn primary" type="button">Bagikan WhatsApp</button><button id="printBtn" class="btn secondary" type="button">Cetak</button></div>
     </section>
-    <footer> <span>🧺</span> Laporan Anyaman Rotan <small>Versi 1.0 • Data tersimpan di HP</small></footer>
+    <footer><img class="app-footer-logo" src="icon-192.png" alt=""> Laporan Anyaman Rotan <small>Versi 1.0 • Data tersimpan di HP</small></footer>
   </main>
   <div id="toast" role="status" class="toast"></div>
   <script src="app.js"></script>

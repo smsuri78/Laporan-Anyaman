@@ -1,0 +1,11 @@
+UPDATE LOGO LAPORAN ANYAMAN
+
+Unggah 5 file dari paket ini ke folder www pada GitHub, dengan cara mengganti file lama jika namanya sama:
+1. index.html (ganti file lama)
+2. manifest.webmanifest (ganti file lama)
+3. icon-192.png (file baru)
+4. icon-512.png (file baru)
+5. logo-anyaman.png (file baru)
+
+JANGAN hapus atau ganti app.js dan style.css.
+Setelah semua file masuk, buka tab Tindakan/Actions dan jalankan ulang workflow build APK.
