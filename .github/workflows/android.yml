@@ -1,0 +1,56 @@
+name: Build Android APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [utama, main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil source code
+        uses: actions/checkout@v4
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Siapkan Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Siapkan Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Pasang Android SDK platform dan build tools
+        run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
+      - name: Pasang dependensi
+        run: npm ci
+      - name: Buat proyek Android
+        run: |
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+      - name: Sinkronkan aplikasi
+        run: npx cap sync android
+      - name: Bangun APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Verifikasi APK
+        run: |
+          apk="android/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$apk"
+          unzip -tq "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
+          cp "$apk" android/app/build/outputs/apk/debug/Laporan-Anyaman-debug.apk
+          ls -lh "$apk"
+          ls -lh android/app/build/outputs/apk/debug/Laporan-Anyaman-debug.apk
+      - name: Simpan APK sebagai artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Laporan-Anyaman-APK
+          path: android/app/build/outputs/apk/debug/Laporan-Anyaman-debug.apk
+          if-no-files-found: error

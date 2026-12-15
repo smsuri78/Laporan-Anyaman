@@ -1,0 +1,6 @@
+{
+  "appId": "id.laporan.anyamanrotan",
+  "appName": "Laporan Anyaman",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Laporan Anyaman Rotan",
+  "short_name": "Anyaman",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f3e9",
+  "theme_color": "#254b37",
+  "description": "Pencatatan produksi anyaman rotan offline.",
+  "icons": []
+}

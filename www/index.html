@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#254b37">
+  <meta name="description" content="Aplikasi pencatatan produksi anyaman rotan.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <title>Laporan Anyaman</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brandmark">🧺</div>
+    <div><div class="eyebrow">MANAJEMEN PRODUKSI</div><h1>Laporan Anyaman</h1><p>Catat rapi, produksi terkendali.</p></div>
+  </header>
+  <main class="container">
+    <section class="welcome card">
+      <div><span class="eyebrow light">RINGKASAN USAHA</span><h2>Selamat bekerja!</h2><p>Pantau penerimaan, proses, dan hasil anyaman rotan dalam satu tempat.</p></div>
+      <div class="basket-art" aria-hidden="true">🧺</div>
+    </section>
+    <section class="stats">
+      <article class="stat card"><span>Total diterima</span><strong id="totalReceived">0</strong><small>pcs</small></article>
+      <article class="stat card"><span>Selesai</span><strong id="totalDone">0</strong><small>pcs</small></article>
+      <article class="stat card"><span>Dalam proses</span><strong id="totalProgress">0</strong><small>pcs</small></article>
+    </section>
+    <section class="section-head"><div><span class="eyebrow">PENCATATAN</span><h2>Tambah laporan</h2></div><span class="pill">Offline</span></section>
+    <form id="reportForm" class="card form-card">
+      <div class="form-grid">
+        <label>Tanggal<input id="date" type="date" required></label>
+        <label>Nama pengrajin<input id="worker" type="text" placeholder="Nama pengrajin" required></label>
+        <label class="full">Jenis anyaman<input id="product" type="text" placeholder="Contoh: keranjang, tampah, kursi" required></label>
+        <label>Jumlah diterima (pcs)<input id="received" type="number" min="1" step="1" placeholder="0" required></label>
+        <label>Jumlah selesai (pcs)<input id="done" type="number" min="0" step="1" value="0" required></label>
+        <label>Upah per pcs (Rp)<input id="wage" type="number" min="0" step="1" placeholder="Contoh: 5000"></label>
+        <label>Status<select id="status"><option value="Dalam proses">Dalam proses</option><option value="Selesai">Selesai</option><option value="Tertunda">Tertunda</option></select></label>
+        <label class="full">Catatan<textarea id="notes" rows="2" placeholder="Catatan tambahan (opsional)"></textarea></label>
+      </div>
+      <button class="btn primary full-btn" type="submit">＋ Simpan laporan</button>
+      <p class="hint">Data tersimpan di perangkat ini. Tidak perlu koneksi internet.</p>
+    </form>
+    <section class="section-head history-head"><div><span class="eyebrow">DATA TERSIMPAN</span><h2>Riwayat laporan</h2></div><span id="recordCount" class="count">0 data</span></section>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Cari pengrajin atau produk...">
+      <button id="exportBtn" class="btn secondary" type="button">Unduh CSV</button>
+    </div>
+    <div id="reportList" class="reports"></div>
+    <section class="actions card">
+      <h3>Bagikan rekap</h3><p>Kirim ringkasan produksi kepada pemilik atau pelanggan.</p>
+      <div class="action-row"><button id="shareBtn" class="btn primary" type="button">Bagikan WhatsApp</button><button id="printBtn" class="btn secondary" type="button">Cetak</button></div>
+    </section>
+    <footer> <span>🧺</span> Laporan Anyaman Rotan <small>Versi 1.0 • Data tersimpan di HP</small></footer>
+  </main>
+  <div id="toast" role="status" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
